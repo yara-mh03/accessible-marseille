@@ -1,0 +1,72 @@
+{
+  "result": {
+    "id": "R13",
+    "system": "b2",
+    "status": "no_safe_match",
+    "outcome_matches_expected": false,
+    "parsed_constraints": {
+      "categories": [],
+      "center": null,
+      "max_km": 1.0,
+      "needs": [],
+      "need_type": "mobility"
+    },
+    "parse_correct": false,
+    "n_places": 0,
+    "n_not_in_db": 0,
+    "place_ids": [],
+    "violations": [],
+    "passes_check": false,
+    "correct": false,
+    "answer": "could not identify a place type and a Marseille starting point",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "seconds": 0.001,
+    "wait_seconds": 0.0,
+    "from_cache": false
+  },
+  "trace": [
+    {
+      "step": 1,
+      "action": "keyword_parse",
+      "input": "j'ai du mal à marcher, un endroit pour boire un verre près de la gare",
+      "output": {
+        "categories": [],
+        "center": null,
+        "max_km": 1.0,
+        "needs": [],
+        "need_type": "mobility"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": null
+    },
+    {
+      "step": 2,
+      "action": "pandas_filter",
+      "input": {
+        "categories": [],
+        "center": null,
+        "max_km": 1.0,
+        "needs": [],
+        "need_type": "mobility"
+      },
+      "output": {
+        "place_ids": [],
+        "reason": "could not identify a place type and a Marseille starting point"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.001
+    },
+    {
+      "step": 3,
+      "action": "check_plan (gold constraints)",
+      "input": [],
+      "output": [],
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.0
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "result": {
+    "id": "R16",
+    "system": "b2",
+    "status": "completed",
+    "outcome_matches_expected": false,
+    "parsed_constraints": {
+      "categories": [
+        "bibliotheque"
+      ],
+      "center": "Prado",
+      "max_km": 1.0,
+      "needs": [],
+      "need_type": "mobility"
+    },
+    "parse_correct": false,
+    "n_places": 1,
+    "n_not_in_db": 0,
+    "place_ids": [
+      "5925bad1-a0d9-4a55-9f0e-540d62c6641a"
+    ],
+    "violations": [
+      "Bibliothèque OCB (5925bad1-a0d9-4a55-9f0e-540d62c6641a): staff_trained = unknown"
+    ],
+    "passes_check": false,
+    "correct": false,
+    "answer": "places found",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "seconds": 0.002,
+    "wait_seconds": 0.0,
+    "from_cache": false
+  },
+  "trace": [
+    {
+      "step": 1,
+      "action": "keyword_parse",
+      "input": "Need a library with trained staff to help visitors with disabilities, close to the Prado.",
+      "output": {
+        "categories": [
+          "bibliotheque"
+        ],
+        "center": "Prado",
+        "max_km": 1.0,
+        "needs": [],
+        "need_type": "mobility"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": null
+    },
+    {
+      "step": 2,
+      "action": "pandas_filter",
+      "input": {
+        "categories": [
+          "bibliotheque"
+        ],
+        "center": "Prado",
+        "max_km": 1.0,
+        "needs": [],
+        "need_type": "mobility"
+      },
+      "output": {
+        "place_ids": [
+          "5925bad1-a0d9-4a55-9f0e-540d62c6641a"
+        ],
+        "reason": ""
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "step": 3,
+      "action": "check_plan (gold constraints)",
+      "input": [
+        "5925bad1-a0d9-4a55-9f0e-540d62c6641a"
+      ],
+      "output": [
+        "Bibliothèque OCB (5925bad1-a0d9-4a55-9f0e-540d62c6641a): staff_trained = unknown"
+      ],
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.0
+    }
+  ]
+}

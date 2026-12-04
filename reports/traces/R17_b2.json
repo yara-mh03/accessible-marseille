@@ -1,0 +1,94 @@
+{
+  "result": {
+    "id": "R17",
+    "system": "b2",
+    "status": "completed",
+    "outcome_matches_expected": true,
+    "parsed_constraints": {
+      "categories": [
+        "musee"
+      ],
+      "center": "Notre-Dame-de-la-Garde",
+      "max_km": 2.0,
+      "needs": [
+        "adapted_toilets"
+      ],
+      "need_type": "mobility"
+    },
+    "parse_correct": false,
+    "n_places": 1,
+    "n_not_in_db": 0,
+    "place_ids": [
+      "b50ab7ff-cbf3-4901-b440-38a63ba53459"
+    ],
+    "violations": [
+      "MUSEE DE LA SAVONNERIE LA LICORNE (b50ab7ff-cbf3-4901-b440-38a63ba53459): adapted_parking = unknown"
+    ],
+    "passes_check": false,
+    "correct": false,
+    "answer": "places found",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "seconds": 0.003,
+    "wait_seconds": 0.0,
+    "from_cache": false
+  },
+  "trace": [
+    {
+      "step": 1,
+      "action": "keyword_parse",
+      "input": "Un musée avec des toilettes PMR et une place de stationnement adaptée, pas trop loin de Notre-Dame-de-la-Garde (2 km max)",
+      "output": {
+        "categories": [
+          "musee"
+        ],
+        "center": "Notre-Dame-de-la-Garde",
+        "max_km": 2.0,
+        "needs": [
+          "adapted_toilets"
+        ],
+        "need_type": "mobility"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": null
+    },
+    {
+      "step": 2,
+      "action": "pandas_filter",
+      "input": {
+        "categories": [
+          "musee"
+        ],
+        "center": "Notre-Dame-de-la-Garde",
+        "max_km": 2.0,
+        "needs": [
+          "adapted_toilets"
+        ],
+        "need_type": "mobility"
+      },
+      "output": {
+        "place_ids": [
+          "b50ab7ff-cbf3-4901-b440-38a63ba53459"
+        ],
+        "reason": ""
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.003
+    },
+    {
+      "step": 3,
+      "action": "check_plan (gold constraints)",
+      "input": [
+        "b50ab7ff-cbf3-4901-b440-38a63ba53459"
+      ],
+      "output": [
+        "MUSEE DE LA SAVONNERIE LA LICORNE (b50ab7ff-cbf3-4901-b440-38a63ba53459): adapted_parking = unknown"
+      ],
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.0
+    }
+  ]
+}

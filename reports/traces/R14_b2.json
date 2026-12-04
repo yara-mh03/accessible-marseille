@@ -1,0 +1,93 @@
+{
+  "result": {
+    "id": "R14",
+    "system": "b2",
+    "status": "completed",
+    "outcome_matches_expected": true,
+    "parsed_constraints": {
+      "categories": [
+        "restaurant"
+      ],
+      "center": "Castellane",
+      "max_km": 1.0,
+      "needs": [
+        "step_free_entrance",
+        "adapted_toilets"
+      ],
+      "need_type": "mobility"
+    },
+    "parse_correct": true,
+    "n_places": 1,
+    "n_not_in_db": 0,
+    "place_ids": [
+      "3e4fa098-a3ff-41b6-8385-11b0b4ad4382"
+    ],
+    "violations": [],
+    "passes_check": true,
+    "correct": true,
+    "answer": "places found",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "seconds": 0.005,
+    "wait_seconds": 0.0,
+    "from_cache": false
+  },
+  "trace": [
+    {
+      "step": 1,
+      "action": "keyword_parse",
+      "input": "I'm in an electric wheelchair — can you find a restaurant with accessible toilets around Castellane?",
+      "output": {
+        "categories": [
+          "restaurant"
+        ],
+        "center": "Castellane",
+        "max_km": 1.0,
+        "needs": [
+          "step_free_entrance",
+          "adapted_toilets"
+        ],
+        "need_type": "mobility"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": null
+    },
+    {
+      "step": 2,
+      "action": "pandas_filter",
+      "input": {
+        "categories": [
+          "restaurant"
+        ],
+        "center": "Castellane",
+        "max_km": 1.0,
+        "needs": [
+          "step_free_entrance",
+          "adapted_toilets"
+        ],
+        "need_type": "mobility"
+      },
+      "output": {
+        "place_ids": [
+          "3e4fa098-a3ff-41b6-8385-11b0b4ad4382"
+        ],
+        "reason": ""
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.005
+    },
+    {
+      "step": 3,
+      "action": "check_plan (gold constraints)",
+      "input": [
+        "3e4fa098-a3ff-41b6-8385-11b0b4ad4382"
+      ],
+      "output": [],
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.0
+    }
+  ]
+}
