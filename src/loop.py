@@ -22,6 +22,9 @@ from src.prompts import (
     build_selection_prompt,
 )
 
+DEFAULT_MAX_KM = 1.0  # contract: default walking budget when the user gives none
+
+
 def add_trace(
     trace,
     action,
@@ -168,6 +171,10 @@ def parse_request(request, trace, ask_user=input, english=False):
             system=SYSTEM_PROMPT,
             schema=CONSTRAINTS_SCHEMA,
         )
+
+        # No distance given -> contract default (1 km), not a question for the user.
+        if constraints.get("max_km") is None:
+            constraints["max_km"] = DEFAULT_MAX_KM
 
         add_trace(
             trace,

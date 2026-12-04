@@ -91,7 +91,7 @@ Instructions:
 - Use the exact supported landmark name when identifiable.
 - If the starting point is missing or unsupported, return null.
 - Convert distances to kilometers.
-- If no distance is specified, return null.
+- If no distance is specified, return null (the default of 1 km is applied by Python).
 - Do not invent missing accessibility needs.
 - If accessibility needs are unclear, return an empty list.
 - Preserve repeated categories when multiple places are requested.
