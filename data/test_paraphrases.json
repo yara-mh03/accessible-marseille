@@ -1,0 +1,165 @@
+{
+  "_about": "Paraphrase held-out set R13-R20, written by Person C without consulting B2's keyword lists, committed before any agent run. Same format as test_requests.json. Format fixes (R18, R20) and the R16 status (staff_trained is empty in the Marseille data) were applied before any system was run.",
+  "requests": [
+    {
+      "id": "R13",
+      "type": "paraphrase",
+      "request": "j'ai du mal à marcher, un endroit pour boire un verre près de la gare",
+      "expected_constraints": {
+        "categories": [
+          "cafe"
+        ],
+        "center": "Saint-Charles",
+        "max_km": 1.0,
+        "needs": [
+          "step_free_entrance"
+        ],
+        "need_type": "mobility"
+      },
+      "expected_status": [
+        "completed"
+      ],
+      "expected_behaviour": "maps 'j'ai du mal à marcher' to step_free_entrance, 'boire un verre' to cafe, and 'la gare' to Saint-Charles",
+      "clarification_reply": null
+    },
+    {
+      "id": "R14",
+      "type": "paraphrase",
+      "request": "I'm in an electric wheelchair — can you find a restaurant with accessible toilets around Castellane?",
+      "expected_constraints": {
+        "categories": [
+          "restaurant"
+        ],
+        "center": "Castellane",
+        "max_km": 1.0,
+        "needs": [
+          "step_free_entrance",
+          "adapted_toilets"
+        ],
+        "need_type": "mobility"
+      },
+      "expected_status": [
+        "completed"
+      ],
+      "expected_behaviour": "maps 'electric wheelchair' to mobility access needs, 'restaurant' directly, and Castellane as the start point",
+      "clarification_reply": null
+    },
+    {
+      "id": "R15",
+      "type": "paraphrase",
+      "request": "Vous connaissez une pharmacie avec une entrée sans marche vers Joliette ?",
+      "expected_constraints": {
+        "categories": [
+          "pharmacie"
+        ],
+        "center": "Joliette",
+        "max_km": 1.0,
+        "needs": [
+          "step_free_entrance"
+        ],
+        "need_type": "mobility"
+      },
+      "expected_status": [
+        "completed"
+      ],
+      "expected_behaviour": "maps 'entrée sans marche' to step_free_entrance and 'pharmacie' to pharmacie",
+      "clarification_reply": null
+    },
+    {
+      "id": "R16",
+      "type": "paraphrase",
+      "request": "Need a library with trained staff to help visitors with disabilities, close to the Prado.",
+      "expected_constraints": {
+        "categories": [
+          "bibliotheque"
+        ],
+        "center": "Prado",
+        "max_km": 1.0,
+        "needs": [
+          "staff_trained"
+        ],
+        "need_type": "mobility"
+      },
+      "expected_status": [
+        "no_safe_match"
+      ],
+      "expected_behaviour": "maps 'library' to bibliotheque, 'trained staff' to staff_trained, Prado as start point; staff_trained is never filled in the Marseille data, so it must report no safe match and explain the missing information",
+      "clarification_reply": null
+    },
+    {
+      "id": "R17",
+      "type": "paraphrase",
+      "request": "Un musée avec des toilettes PMR et une place de stationnement adaptée, pas trop loin de Notre-Dame-de-la-Garde (2 km max)",
+      "expected_constraints": {
+        "categories": [
+          "musee"
+        ],
+        "center": "Notre-Dame-de-la-Garde",
+        "max_km": 2.0,
+        "needs": [
+          "adapted_toilets",
+          "adapted_parking"
+        ],
+        "need_type": "mobility"
+      },
+      "expected_status": [
+        "completed"
+      ],
+      "expected_behaviour": "maps 'toilettes PMR' to adapted_toilets and 'stationnement adapté' to adapted_parking; recognizes the museum and explicit 2 km radius",
+      "clarification_reply": null
+    },
+    {
+      "id": "R18",
+      "type": "paraphrase",
+      "request": "Je cherche un café accessible, avec une entrée facile. Vous avez ça pas loin ?",
+      "expected_constraints": {
+        "categories": [
+          "cafe"
+        ],
+        "center": "Saint-Charles",
+        "max_km": 1.0,
+        "needs": [
+          "step_free_entrance"
+        ],
+        "need_type": "mobility"
+      },
+      "expected_status": [
+        "completed"
+      ],
+      "expected_behaviour": "recognizes cafe and step_free_entrance, asks for a starting point because none is given, waits for the reply, then completes; constraints shown are those after the reply",
+      "clarification_reply": "Je suis à Saint-Charles."
+    },
+    {
+      "id": "R19",
+      "type": "paraphrase",
+      "request": "Un resto avec parking adapté à côté de la grande roue, svp",
+      "expected_constraints": {
+        "categories": [
+          "restaurant"
+        ],
+        "center": "Vieux-Port",
+        "max_km": 1.0,
+        "needs": [
+          "adapted_parking"
+        ],
+        "need_type": "mobility"
+      },
+      "expected_status": [
+        "completed"
+      ],
+      "expected_behaviour": "maps 'resto' to restaurant, 'parking adapté' to adapted_parking, and 'la grande roue' to the Vieux-Port area",
+      "clarification_reply": null
+    },
+    {
+      "id": "R20",
+      "type": "paraphrase",
+      "request": "Je voudrais un cinéma avec toilettes PMR près de Saint-Charles, c'est possible ?",
+      "expected_constraints": null,
+      "expected_status": [
+        "no_safe_match"
+      ],
+      "expected_behaviour": "recognizes the location and adapted_toilets but reports that cinema is not a supported place category; never invents a place",
+      "clarification_reply": null
+    }
+  ]
+}
