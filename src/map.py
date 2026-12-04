@@ -59,7 +59,11 @@ def build_map(
                 failed_ids.add(pid)
 
     # Build map centred on the landmark
-    m = folium.Map(location=[center_lat, center_lon], zoom_start=15)
+    m = folium.Map(
+    location=[center_lat, center_lon],
+    zoom_start=15,
+    tiles="Esri WorldStreetMap",
+)
 
     # Add landmark marker (blue star)
     folium.Marker(
