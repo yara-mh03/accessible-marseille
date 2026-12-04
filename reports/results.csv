@@ -1,7 +1,10 @@
 set,system,requests,correct,plans passing check,places not in data,parse correct,clarifications,model calls / request,tokens in+out / request,cost USD (total),seconds / request,wait seconds (total)
 all,b1,20,3/20,0/16,11,n/a,0,1.0,215,0.00629,3.09,0.0
 all,b2,20,13/20,9/11,0,11/17,0,0.0,0,0.00000,0.0,0.0
+all,agent,20,19/20,14/14,0,16/17,5,2.0,2814,0.02377,13.87,0.0
 main R01-R12,b1,12,3/12,0/9,8,n/a,0,1.0,226,0.00403,3.06,0.0
 main R01-R12,b2,12,10/12,7/7,0,9/10,0,0.0,0,0.00000,0.0,0.0
+main R01-R12,agent,12,11/12,8/8,0,9/10,3,2.0,2993,0.01514,13.14,0.0
 paraphrase R13-R20,b1,8,0/8,0/7,3,n/a,0,1.0,198,0.00227,3.13,0.0
 paraphrase R13-R20,b2,8,3/8,2/4,0,2/7,0,0.0,0,0.00000,0.0,0.0
+paraphrase R13-R20,agent,8,8/8,6/6,0,7/7,2,2.0,2544,0.00863,14.96,0.0

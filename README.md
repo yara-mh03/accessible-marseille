@@ -13,9 +13,9 @@ Hackathon project, *Large Language Models in Data Science* (Aix-Marseille Univer
 
 | Name | Role |
 | --- | --- |
-| Aylin TODO | Data & tools: data pipeline, search and distance tools, independent check, map |
-| Rhania TODO | Agent loop: Gemini client, prompts, loop, traces |
-| Yara TODO | Evaluation & presentation: test sets, baselines, evaluation, W4 comparison, demo, report |
+| Aylin Bengu | Data & tools: data pipeline, search and distance tools, independent check, map |
+| Rolly Rhania Kezamutima | Agent loop: Gemini client, prompts, loop, traces |
+| Yara Hamze | Evaluation & presentation: test sets, baselines, evaluation, W4 comparison, demo, report |
 
 ## How it works
 
@@ -23,7 +23,7 @@ Hackathon project, *Large Language Models in Data Science* (Aix-Marseille Univer
 request ─► Parse (LLM, constraints JSON) ─► start point & needs known? ──no──► ask the user, wait for reply
                                                    │ yes
                                                    ▼
-                            Search tools (Python): search_places + route_km   (widen radius +0.5 km, max 2 km)
+                            Search tools (Python): search_places + route_km   (no verified place? search wider, keep the user's limit)
                                                    ▼
                             Select places (LLM): picks IDs among the candidates
                                                    ▼
@@ -109,12 +109,24 @@ every recommended place passes `check_plan` against the gold constraints.
 | --- | --- | --- | --- |
 | B1: LLM only, no tools | 3/12 | 0/8 | 3/20 |
 | B2: keywords + pandas, no LLM | 10/12 | 3/8 | 13/20 |
-| Agent | TODO | TODO | TODO |
+| **Agent** | **11/12** | **8/8** | **19/20** |
 
 - B1: 11 of the 19 places it named (8/11 on R01–R12, 3/8 on R13–R20) are not in the Acceslibre data
   (unverifiable); the others exist but fail a check (too far, or a required field unknown).
 - B2: strong on requests phrased with its keywords, breaks on ordinary wording
   ("la gare", "resto", "boire un verre") and cannot ask for clarification.
+- Agent: 14/14 recommended plans pass the independent check; 16/17 requests parsed exactly as
+  the gold constraints; 5 clarifications asked; about 2 model calls and 2,800 tokens per request
+  (USD 0.024 for all 20); 13.9 s per request including a deliberate 4.5 s pause between calls for
+  the free tier. Its one failure is R11 (contradictory request): it asked which starting point to use
+  and, given the scripted reply "Saint-Charles", returned a café; our test file expected
+  `no_safe_match` but also scripted that reply, so the expectation itself was inconsistent.
+- Failures found and fixed during evaluation: (1) the selection prompt dumped about 85 raw
+  candidates (about 20,000 characters) and the model answered "no museum" although verified ones
+  were listed (`reports/traces/test_revision_agent.json`: 4 empty selections, `attempt_limit`);
+  a compact candidate list grouped by category fixed it. (2) Requests without a distance were
+  rejected instead of using the 1 km default (`reports/traces/bugfix_R03_before.json`); fixed, and
+  all agent runs repeated.
 - Need-type classification on 15 test requests: keywords 0.53, zero-shot 0.40, LLM 1.00.
 
 Full tables: `reports/results.md`, `reports/classify_results.md`. Traces: `reports/traces/`.
@@ -130,3 +142,6 @@ Full tables: `reports/results.md`, `reports/classify_results.md`. Traces: `repor
   looking at the baseline's keyword lists, but still not fully independent).
 - Clarification replies in automated evaluation are simulated (scripted); the live demo
   waits for a real reply.
+- In the final run every completed plan passed the check at the first attempt, so the in-loop
+  revision path is shown by the pre-fix trace rather than by the final evaluation.
+- The category mapping counts fast food as "restaurant" and bar-tabac / tea rooms as "café".
