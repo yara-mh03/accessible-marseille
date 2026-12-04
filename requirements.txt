@@ -1,0 +1,10 @@
+# Person A pins exact versions before the freeze (pip freeze).
+pandas
+numpy
+python-dotenv
+google-genai
+sentence-transformers
+transformers
+torch
+folium
+jupyter

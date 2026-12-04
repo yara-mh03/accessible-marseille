@@ -1,0 +1,22 @@
+# Secrets and local environments
+.env
+.venv/
+venv/
+
+# Raw data (too big for Git; see README for download instructions)
+data/raw/*
+!data/raw/.gitkeep
+
+# Model-call cache
+reports/cache/
+
+# Python / Jupyter clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
