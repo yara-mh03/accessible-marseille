@@ -1,23 +1,42 @@
 # Accessible Marseille
 
-An outing planner for wheelchair users in Marseille. A free-text request goes in
-("a café and a museum near the Vieux-Port with a step-free entrance and adapted
-toilets, under 1 km"); a short plan comes out in which every place is verified
-accessible in the Acceslibre open data and the walk fits the distance budget.
+**An outing planner for wheelchair users in Marseille.** A free-text request goes in
+("un café et un musée près du Vieux-Port, avec entrée de plain-pied et toilettes adaptées,
+à moins de 1 km"); a short plan comes out in which **every place is verified accessible in
+the Acceslibre open data** and the walk fits the distance budget. If no place can be
+verified, it says so instead of guessing.
 
-Hackathon project for *Large Language Models in Data Science* (AMU, 4 December 2026).
+Hackathon project, *Large Language Models in Data Science* (Aix-Marseille Université,
+4 December 2026).
 
 ## Team
 
 | Name | Role |
 | --- | --- |
-| TODO | Data & tools |
-| TODO | Agent loop |
-| TODO | Evaluation & presentation |
+| Aylin TODO | Data & tools: data pipeline, search and distance tools, independent check, map |
+| Rhania TODO | Agent loop: Gemini client, prompts, loop, traces |
+| Yara TODO | Evaluation & presentation: test sets, baselines, evaluation, W4 comparison, demo, report |
 
 ## How it works
 
-TODO: loop diagram and short description (request → parse → search → select → check → revise / stop).
+```text
+request ─► Parse (LLM, constraints JSON) ─► start point & needs known? ──no──► ask the user, wait for reply
+                                                   │ yes
+                                                   ▼
+                            Search tools (Python): search_places + route_km   (widen radius +0.5 km, max 2 km)
+                                                   ▼
+                            Select places (LLM): picks IDs among the candidates
+                                                   ▼
+                            check_plan (pandas, no LLM): every need True? category ok? route ≤ budget?
+                               │ no: violations fed back → revise (max 4 attempts)
+                               ▼ yes
+                            answer + map (completed)   |   stop: no_safe_match / attempt_limit
+```
+
+- **The model only parses and chooses.** It never names places from memory: every place
+  comes from `data/marseille_places.csv` through `search_places`.
+- **Unknown = not verified.** A place whose accessibility field is empty fails the check.
+- **The check is independent of the model:** plain pandas on the raw data.
 
 ## Installation
 
@@ -27,7 +46,8 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Create a `.env` file at the repository root (never commit it):
+Create a `.env` file at the repository root (never committed) with a free Gemini key from
+[Google AI Studio](https://aistudio.google.com/apikey):
 
 ```
 GEMINI_API_KEY=your_key_here
@@ -35,25 +55,78 @@ GEMINI_API_KEY=your_key_here
 
 ## Data
 
-Download `acceslibre.csv` from
-[data.gouv.fr](https://www.data.gouv.fr/datasets/accessibilite-des-etablissements-recevant-du-public-erp-pour-les-personnes-en-situation-de-handicap)
-(Licence Ouverte 2.0) into `data/raw/`, then run:
-
-```sh
-python -m src.data
-```
-
-This produces `data/marseille_places.csv` (already committed, so this step is optional).
+- `data/marseille_places.csv` (committed): 5,207 public places in Marseille (postcodes
+  13001–13016) with standardised accessibility fields.
+- Source: the national Acceslibre database,
+  [data.gouv.fr](https://www.data.gouv.fr/datasets/accessibilite-des-etablissements-recevant-du-public-erp-pour-les-personnes-en-situation-de-handicap),
+  Licence Ouverte 2.0. To rebuild the Marseille file, download `acceslibre.csv` into
+  `data/raw/` and run `python -m src.data`.
+- Test sets: `data/test_requests.json` (R01–R12) and `data/test_paraphrases.json`
+  (R13–R20), with expected outcomes committed before any system was run.
+  `data/classify_requests.csv`: 30 labelled requests for the need-type comparison.
 
 ## How to run
 
-TODO: open `notebooks/demo.ipynb` and run all cells from a fresh kernel.
+| What | Command |
+| --- | --- |
+| Demo (entry point) | open `notebooks/demo.ipynb`, run all cells from a fresh kernel |
+| Baselines B1 + B2 | `python -m src.baselines` |
+| Agent on all test requests | `python -m src.eval run-agent` |
+| Results table | `python -m src.eval` → `reports/results.md` |
+| Need-type comparison (W4) | `python -m src.classify` → `reports/classify_results.md` |
+
+Model calls are cached in `reports/cache/` (git-ignored), so re-running costs nothing.
+
+## Models
+
+- **Gemini 3.5 Flash-Lite** (free tier, the course model): request parsing and place
+  selection, with structured JSON output.
+- **sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2** (local): matching
+  categories to Acceslibre activity labels.
+- **MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli**, revision `0a71e92a…` (local):
+  zero-shot baseline in the need-type comparison.
+
+## Code
+
+| Module | Purpose |
+| --- | --- |
+| `src/contract.py` | Shared names: paths, landmarks, categories, signatures |
+| `src/data.py` | Filters the national CSV to Marseille and standardises columns |
+| `src/tools.py` | `search_places` (per-category candidates) and `route_km` (haversine) |
+| `src/checks.py` | `check_plan`: independent pandas check, returns violation messages |
+| `src/map.py` | Folium map: green = passed, red = failed |
+| `src/llm.py`, `src/prompts.py`, `src/loop.py` | Gemini client, prompts, the agent loop `run_agent` |
+| `src/baselines.py` | B1 (LLM only) and B2 (keywords + pandas, no LLM) |
+| `src/eval.py` | Runs the agent and builds the comparison table |
+| `src/classify.py` | Need-type classification: keywords vs zero-shot vs LLM |
 
 ## Results
 
-TODO: baseline comparison table and link to traces in `reports/`.
+Same 20 held-out requests for every system. *Correct* = expected final status **and**
+every recommended place passes `check_plan` against the gold constraints.
+
+| System | R01–R12 | R13–R20 (paraphrases) | Total |
+| --- | --- | --- | --- |
+| B1: LLM only, no tools | 3/12 | 0/8 | 3/20 |
+| B2: keywords + pandas, no LLM | 10/12 | 3/8 | 13/20 |
+| Agent | TODO | TODO | TODO |
+
+- B1: 11 of the 19 places it named (8/11 on R01–R12, 3/8 on R13–R20) are not in the Acceslibre data
+  (unverifiable); the others exist but fail a check (too far, or a required field unknown).
+- B2: strong on requests phrased with its keywords, breaks on ordinary wording
+  ("la gare", "resto", "boire un verre") and cannot ask for clarification.
+- Need-type classification on 15 test requests: keywords 0.53, zero-shot 0.40, LLM 1.00.
+
+Full tables: `reports/results.md`, `reports/classify_results.md`. Traces: `reports/traces/`.
 
 ## Limitations
 
-- Acceslibre data is crowd-sourced and not verified before upload: we check what the database says, not what is true on the street.
+- **Acceslibre is crowd-sourced and not verified before upload:** we check what the
+  database says, not what is true on the street.
 - Walking distance is straight-line (haversine), not a real route.
+- `staff_trained` (visual/hearing support) is empty for every Marseille place, so the
+  system can only answer "no safe match" for those needs.
+- Small test sets (20 + 15 requests); written by team members (the paraphrase set without
+  looking at the baseline's keyword lists, but still not fully independent).
+- Clarification replies in automated evaluation are simulated (scripted); the live demo
+  waits for a real reply.
