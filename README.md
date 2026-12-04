@@ -69,13 +69,18 @@ GEMINI_API_KEY=your_key_here
 
 | What | Command |
 | --- | --- |
-| Demo (entry point) | open `notebooks/demo.ipynb`, run all cells from a fresh kernel |
+| **Interactive app** | `streamlit run app.py` → opens http://localhost:8501 |
+| Demo and results notebook (entry point) | open `notebooks/demo.ipynb`, run all cells from a fresh kernel |
 | Baselines B1 + B2 | `python -m src.baselines` |
 | Agent on all test requests | `python -m src.eval run-agent` |
 | Results table | `python -m src.eval` → `reports/results.md` |
 | Need-type comparison (W4) | `python -m src.classify` → `reports/classify_results.md` |
 
 Model calls are cached in `reports/cache/` (git-ignored), so re-running costs nothing.
+
+**The app** (`app.py`): type a request in French or English (or pick one of three examples) and get the verified
+places, a map (green = verified) and the agent's trace. If the request has no starting point, the agent asks the
+question on the page and waits for your answer before continuing.
 
 ## Models
 
@@ -99,6 +104,7 @@ Model calls are cached in `reports/cache/` (git-ignored), so re-running costs no
 | `src/baselines.py` | B1 (LLM only) and B2 (keywords + pandas, no LLM) |
 | `src/eval.py` | Runs the agent and builds the comparison table |
 | `src/classify.py` | Need-type classification: keywords vs zero-shot vs LLM |
+| `app.py` | Streamlit interface over `run_agent`: request, clarification on the page, answer, map, trace |
 
 ## Results
 
