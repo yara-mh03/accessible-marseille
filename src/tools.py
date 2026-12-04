@@ -189,7 +189,8 @@ def search_places(constraints: dict, k: int = 15) -> list[dict]:
     cats = categories if categories else [None]
     for cat in cats:
         if cat is not None:
-            mask = df["activity"].apply(lambda act: _matches_category(str(act), cat))
+            cat_norm = _normalise(cat)
+            mask = df["activity"].apply(lambda act: cat_norm in _normalise(str(act)))
             subset = df[mask]
         else:
             subset = df
