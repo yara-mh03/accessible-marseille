@@ -1,0 +1,93 @@
+{
+  "result": {
+    "id": "R03",
+    "system": "b2",
+    "status": "completed",
+    "outcome_matches_expected": true,
+    "parsed_constraints": {
+      "categories": [
+        "restaurant"
+      ],
+      "center": "Saint-Charles",
+      "max_km": 1.0,
+      "needs": [
+        "step_free_entrance",
+        "adapted_toilets"
+      ],
+      "need_type": "mobility"
+    },
+    "parse_correct": true,
+    "n_places": 1,
+    "n_not_in_db": 0,
+    "place_ids": [
+      "71462b19-a59a-4a0e-9fb8-8407da03d0a2"
+    ],
+    "violations": [],
+    "passes_check": true,
+    "correct": true,
+    "answer": "places found",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "seconds": 0.003,
+    "wait_seconds": 0.0,
+    "from_cache": false
+  },
+  "trace": [
+    {
+      "step": 1,
+      "action": "keyword_parse",
+      "input": "Un restaurant accessible en fauteuil près de la gare Saint-Charles, avec des toilettes adaptées.",
+      "output": {
+        "categories": [
+          "restaurant"
+        ],
+        "center": "Saint-Charles",
+        "max_km": 1.0,
+        "needs": [
+          "step_free_entrance",
+          "adapted_toilets"
+        ],
+        "need_type": "mobility"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": null
+    },
+    {
+      "step": 2,
+      "action": "pandas_filter",
+      "input": {
+        "categories": [
+          "restaurant"
+        ],
+        "center": "Saint-Charles",
+        "max_km": 1.0,
+        "needs": [
+          "step_free_entrance",
+          "adapted_toilets"
+        ],
+        "need_type": "mobility"
+      },
+      "output": {
+        "place_ids": [
+          "71462b19-a59a-4a0e-9fb8-8407da03d0a2"
+        ],
+        "reason": ""
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.003
+    },
+    {
+      "step": 3,
+      "action": "check_plan (gold constraints)",
+      "input": [
+        "71462b19-a59a-4a0e-9fb8-8407da03d0a2"
+      ],
+      "output": [],
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.0
+    }
+  ]
+}

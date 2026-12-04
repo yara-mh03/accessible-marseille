@@ -1,0 +1,90 @@
+{
+  "result": {
+    "id": "R11",
+    "system": "b2",
+    "status": "completed",
+    "outcome_matches_expected": false,
+    "parsed_constraints": {
+      "categories": [
+        "cafe"
+      ],
+      "center": "Saint-Charles",
+      "max_km": 0.2,
+      "needs": [
+        "step_free_entrance"
+      ],
+      "need_type": "mobility"
+    },
+    "parse_correct": null,
+    "n_places": 1,
+    "n_not_in_db": 0,
+    "place_ids": [
+      "877cf931-37ae-4506-b57b-dfadec1c412d"
+    ],
+    "violations": [],
+    "passes_check": true,
+    "correct": false,
+    "answer": "places found",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "seconds": 0.002,
+    "wait_seconds": 0.0,
+    "from_cache": false
+  },
+  "trace": [
+    {
+      "step": 1,
+      "action": "keyword_parse",
+      "input": "Un café accessible en fauteuil à moins de 200 m à la fois de la gare Saint-Charles et du Prado.",
+      "output": {
+        "categories": [
+          "cafe"
+        ],
+        "center": "Saint-Charles",
+        "max_km": 0.2,
+        "needs": [
+          "step_free_entrance"
+        ],
+        "need_type": "mobility"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": null
+    },
+    {
+      "step": 2,
+      "action": "pandas_filter",
+      "input": {
+        "categories": [
+          "cafe"
+        ],
+        "center": "Saint-Charles",
+        "max_km": 0.2,
+        "needs": [
+          "step_free_entrance"
+        ],
+        "need_type": "mobility"
+      },
+      "output": {
+        "place_ids": [
+          "877cf931-37ae-4506-b57b-dfadec1c412d"
+        ],
+        "reason": ""
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "step": 3,
+      "action": "check_plan (gold constraints)",
+      "input": [
+        "877cf931-37ae-4506-b57b-dfadec1c412d"
+      ],
+      "output": [],
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.0
+    }
+  ]
+}

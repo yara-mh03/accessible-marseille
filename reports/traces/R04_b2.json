@@ -1,0 +1,90 @@
+{
+  "result": {
+    "id": "R04",
+    "system": "b2",
+    "status": "completed",
+    "outcome_matches_expected": true,
+    "parsed_constraints": {
+      "categories": [
+        "bibliotheque"
+      ],
+      "center": "Castellane",
+      "max_km": 1.5,
+      "needs": [
+        "step_free_entrance"
+      ],
+      "need_type": "mobility"
+    },
+    "parse_correct": true,
+    "n_places": 1,
+    "n_not_in_db": 0,
+    "place_ids": [
+      "6bf9af08-2add-49b8-9f0f-e5acab5abd9a"
+    ],
+    "violations": [],
+    "passes_check": true,
+    "correct": true,
+    "answer": "places found",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "seconds": 0.003,
+    "wait_seconds": 0.0,
+    "from_cache": false
+  },
+  "trace": [
+    {
+      "step": 1,
+      "action": "keyword_parse",
+      "input": "Je me déplace en fauteuil roulant : y a-t-il une bibliothèque sans marche à l'entrée à moins de 1,5 km de Castellane ?",
+      "output": {
+        "categories": [
+          "bibliotheque"
+        ],
+        "center": "Castellane",
+        "max_km": 1.5,
+        "needs": [
+          "step_free_entrance"
+        ],
+        "need_type": "mobility"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": null
+    },
+    {
+      "step": 2,
+      "action": "pandas_filter",
+      "input": {
+        "categories": [
+          "bibliotheque"
+        ],
+        "center": "Castellane",
+        "max_km": 1.5,
+        "needs": [
+          "step_free_entrance"
+        ],
+        "need_type": "mobility"
+      },
+      "output": {
+        "place_ids": [
+          "6bf9af08-2add-49b8-9f0f-e5acab5abd9a"
+        ],
+        "reason": ""
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.003
+    },
+    {
+      "step": 3,
+      "action": "check_plan (gold constraints)",
+      "input": [
+        "6bf9af08-2add-49b8-9f0f-e5acab5abd9a"
+      ],
+      "output": [],
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.0
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "result": {
+    "id": "R06",
+    "system": "b2",
+    "status": "completed",
+    "outcome_matches_expected": true,
+    "parsed_constraints": {
+      "categories": [
+        "cafe",
+        "musee"
+      ],
+      "center": "Vieux-Port",
+      "max_km": 1.0,
+      "needs": [
+        "step_free_entrance",
+        "adapted_toilets"
+      ],
+      "need_type": "mobility"
+    },
+    "parse_correct": true,
+    "n_places": 2,
+    "n_not_in_db": 0,
+    "place_ids": [
+      "d839aea5-64c8-4999-ad38-d8a8f2edfd9f",
+      "575ba923-0852-46c9-b2b0-b3c8003439aa"
+    ],
+    "violations": [],
+    "passes_check": true,
+    "correct": true,
+    "answer": "places found",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "seconds": 0.005,
+    "wait_seconds": 0.0,
+    "from_cache": false
+  },
+  "trace": [
+    {
+      "step": 1,
+      "action": "keyword_parse",
+      "input": "I use a wheelchair. Find me a museum and a café near the Old Port with a step-free entrance and accessible toilets, within 1 km.",
+      "output": {
+        "categories": [
+          "cafe",
+          "musee"
+        ],
+        "center": "Vieux-Port",
+        "max_km": 1.0,
+        "needs": [
+          "step_free_entrance",
+          "adapted_toilets"
+        ],
+        "need_type": "mobility"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": null
+    },
+    {
+      "step": 2,
+      "action": "pandas_filter",
+      "input": {
+        "categories": [
+          "cafe",
+          "musee"
+        ],
+        "center": "Vieux-Port",
+        "max_km": 1.0,
+        "needs": [
+          "step_free_entrance",
+          "adapted_toilets"
+        ],
+        "need_type": "mobility"
+      },
+      "output": {
+        "place_ids": [
+          "d839aea5-64c8-4999-ad38-d8a8f2edfd9f",
+          "575ba923-0852-46c9-b2b0-b3c8003439aa"
+        ],
+        "reason": ""
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.005
+    },
+    {
+      "step": 3,
+      "action": "check_plan (gold constraints)",
+      "input": [
+        "d839aea5-64c8-4999-ad38-d8a8f2edfd9f",
+        "575ba923-0852-46c9-b2b0-b3c8003439aa"
+      ],
+      "output": [],
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.0
+    }
+  ]
+}

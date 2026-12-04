@@ -1,0 +1,84 @@
+{
+  "result": {
+    "id": "R10",
+    "system": "b2",
+    "status": "no_safe_match",
+    "outcome_matches_expected": true,
+    "parsed_constraints": {
+      "categories": [
+        "musee"
+      ],
+      "center": "Vieux-Port",
+      "max_km": 1.0,
+      "needs": [
+        "staff_trained"
+      ],
+      "need_type": "visual"
+    },
+    "parse_correct": true,
+    "n_places": 0,
+    "n_not_in_db": 0,
+    "place_ids": [],
+    "violations": [],
+    "passes_check": false,
+    "correct": true,
+    "answer": "no verified musee within 1.0 km",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "seconds": 0.002,
+    "wait_seconds": 0.0,
+    "from_cache": false
+  },
+  "trace": [
+    {
+      "step": 1,
+      "action": "keyword_parse",
+      "input": "Je suis malvoyant. Je cherche un musée près du Vieux-Port où le personnel est formé à l'accueil des personnes déficientes visuelles.",
+      "output": {
+        "categories": [
+          "musee"
+        ],
+        "center": "Vieux-Port",
+        "max_km": 1.0,
+        "needs": [
+          "staff_trained"
+        ],
+        "need_type": "visual"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": null
+    },
+    {
+      "step": 2,
+      "action": "pandas_filter",
+      "input": {
+        "categories": [
+          "musee"
+        ],
+        "center": "Vieux-Port",
+        "max_km": 1.0,
+        "needs": [
+          "staff_trained"
+        ],
+        "need_type": "visual"
+      },
+      "output": {
+        "place_ids": [],
+        "reason": "no verified musee within 1.0 km"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.002
+    },
+    {
+      "step": 3,
+      "action": "check_plan (gold constraints)",
+      "input": [],
+      "output": [],
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 0.0
+    }
+  ]
+}
