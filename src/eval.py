@@ -75,8 +75,12 @@ def score(test: dict, system: str, run: dict) -> dict:
     place_ids = result.get("place_ids") or []
 
     if system == "b1":
+        # Re-check B1's matched places with the CURRENT check_plan, like every system;
+        # keep only the "not in data" messages from the original run.
         not_in_db = result.get("n_not_in_db", 0)
-        violations = result.get("violations", [])
+        violations = [v for v in result.get("violations", []) if "not found in the Acceslibre" in v]
+        if gold and place_ids:
+            violations += check_plan(gold, place_ids)
     else:
         not_in_db = 0
         violations = check_plan(gold, place_ids) if gold and place_ids else []
