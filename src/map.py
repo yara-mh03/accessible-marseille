@@ -136,14 +136,17 @@ if __name__ == "__main__":
     from src.checks import check_plan
 
     constraints = {
-        "categories": ["café"],
+        "categories": ["café", "musée"],
         "center": "Vieux-Port",
-        "max_km": 1.0,
+        "max_km": 1.5,
         "needs": ["step_free_entrance"],
     }
 
-    candidates = search_places(constraints, k=5)
-    place_ids = [p["id"] for p in candidates[:3]]
+    candidates = search_places(constraints, k=15)
+    # Pick first café and first museum
+    cafes = [p for p in candidates if "caf" in p["activity"].lower() or "bar" in p["activity"].lower()]
+    musees = [p for p in candidates if "muse" in p["activity"].lower()]
+    place_ids = [cafes[0]["id"], musees[0]["id"]] if cafes and musees else [p["id"] for p in candidates[:3]]
     violations = check_plan(constraints, place_ids)
 
     out = build_map(constraints, place_ids, violations)

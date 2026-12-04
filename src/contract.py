@@ -31,17 +31,13 @@ LANDMARKS = {
     "Prado": (43.2719, 5.3925),
 }
 
-# Allowed category names in constraints JSON: lowercase, no accents (as in the data).
-# The model must output only these; search_places maps them to Acceslibre activity labels.
-CATEGORIES = ["cafe", "restaurant", "musee", "bibliotheque", "pharmacie"]
-
 MAX_ATTEMPTS = 4
 RADIUS_STEP_KM = 0.5
 MAX_RADIUS_KM = 2.0
 
 # Example constraints JSON (the model produces it; tools and checks consume it).
 EXAMPLE_CONSTRAINTS = {
-    "categories": ["cafe", "musee"],
+    "categories": ["café", "musée"],
     "center": "Vieux-Port",
     "max_km": 1.0,
     "needs": ["step_free_entrance", "adapted_toilets"],
@@ -50,6 +46,45 @@ EXAMPLE_CONSTRAINTS = {
 
 # Result statuses returned by run_agent.
 STATUSES = ("completed", "no_safe_match", "attempt_limit")
+
+# Deterministic mapping from user-facing category keywords → exact Acceslibre activity labels.
+# Used by check_plan for a model-free, reproducible category check.
+# Keys are lowercase, accent-free; values are exact strings from the CSV.
+CATEGORY_ACTIVITIES: dict[str, list[str]] = {
+    "cafe":          ["cafe, bar, brasserie", "bar tabac", "salon de the", "vente de cafes et thes"],
+    "café":          ["cafe, bar, brasserie", "bar tabac", "salon de the", "vente de cafes et thes"],
+    "bar":           ["cafe, bar, brasserie", "bar tabac", "discotheque"],
+    "restaurant":    ["restaurant", "hotel restaurant", "restauration rapide", "traiteur, gastronomie"],
+    "musee":         ["musee"],
+    "musée":         ["musee"],
+    "bibliotheque":  ["bibliotheque mediatheque"],
+    "bibliothèque":  ["bibliotheque mediatheque"],
+    "pharmacie":     ["pharmacie"],
+    "hopital":       ["hopital", "etablissement de sante", "centre medical", "maison de sante ou centre de sante"],
+    "hôpital":       ["hopital", "etablissement de sante", "centre medical", "maison de sante ou centre de sante"],
+    "medecin":       ["medecin generaliste", "centre medical", "maison de sante ou centre de sante"],
+    "médecin":       ["medecin generaliste", "centre medical", "maison de sante ou centre de sante"],
+    "supermarche":   ["supermarche", "superette", "hypermarche", "epicerie", "epicerie fine"],
+    "supermarché":   ["supermarche", "superette", "hypermarche", "epicerie", "epicerie fine"],
+    "hotel":         ["hotel", "hotel restaurant", "auberge de jeunesse, centre international de sejour",
+                      "chambre d'hotes, gite, pension, meuble de tourisme", "residence de tourisme"],
+    "hôtel":         ["hotel", "hotel restaurant", "auberge de jeunesse, centre international de sejour",
+                      "chambre d'hotes, gite, pension, meuble de tourisme", "residence de tourisme"],
+    "cinema":        ["cinema"],
+    "cinéma":        ["cinema"],
+    "theatre":       ["theatre", "salle de spectacle", "opera", "auditorium et salle de conference"],
+    "théâtre":       ["theatre", "salle de spectacle", "opera", "auditorium et salle de conference"],
+    "sport":         ["club de sport", "gymnase", "piscine, centre aquatique", "stade",
+                      "salle multisports", "salle de remise en forme", "salle de combat",
+                      "bowling", "activites nautiques"],
+    "piscine":       ["piscine, centre aquatique"],
+    "boulangerie":   ["boulangerie patisserie"],
+    "banque":        ["banques, caisses d'epargne"],
+    "poste":         ["bureau de poste"],
+    "mairie":        ["mairie", "collectivite territoriale"],
+    "parking":       ["parking & stationnement"],
+    "toilettes":     ["toilettes publiques"],
+}
 
 # Function signatures (implemented elsewhere):
 #   search_places(constraints: dict, k: int = 15) -> list[dict]
