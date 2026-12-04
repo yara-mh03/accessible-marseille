@@ -32,18 +32,12 @@ def build_map(
 ) -> Path:
     """Build a folium map of the agent's plan and save it as an HTML file.
 
-    Places are shown as green markers if they passed check_plan, red if they
-    failed. A blue polyline traces the route from the starting landmark through
-    each selected place in order.
-
     Args:
         constraints : the constraints dict used by the agent. Must contain
                       "center" (landmark name) and "needs" (list of
                       accessibility columns to display in popups).
         place_ids   : place ids selected by the agent, in visit order.
         violations  : output of check_plan — empty list means all passed.
-                      Each violation string must contain the failing place id
-                      so the map can colour it red.
         output_path : where to save the HTML file.
                       Defaults to reports/map_demo.html.
 
@@ -58,25 +52,38 @@ def build_map(
 
     df = pd.read_csv(PLACES_CSV, dtype={"postcode": str}).set_index("id")
 
-    # Determine which place ids have violations
     failed_ids: set[str] = set()
     for msg in violations:
         for pid in place_ids:
             if pid in msg:
                 failed_ids.add(pid)
 
-    # Map centred on the starting landmark
+    # CartoDB Positron — clean, modern, free, no API key
     m = folium.Map(
         location=[center_lat, center_lon],
-        zoom_start=15,
+        zoom_start=16,
         tiles="Esri WorldStreetMap",
     )
+
+    # Legend (top-right)
+    legend_html = """
+    <div style="position:fixed;top:10px;right:10px;z-index:1000;
+                background:white;padding:12px 16px;border-radius:8px;
+                box-shadow:0 2px 8px rgba(0,0,0,0.2);font-family:Arial,sans-serif;font-size:13px;">
+      <b style="font-size:14px;">Accessible Marseille</b><br><br>
+      <span style="color:#2196F3;">&#9733;</span> Starting point<br>
+      <span style="color:#4CAF50;">&#9679;</span> Accessible ✓<br>
+      <span style="color:#F44336;">&#9679;</span> Check failed ✗<br>
+      <span style="color:#2196F3;">&#9644;</span> Walking route
+    </div>
+    """
+    m.get_root().html.add_child(folium.Element(legend_html))
 
     # Starting point — blue star
     folium.Marker(
         location=[center_lat, center_lon],
-        tooltip=f"Start: {center_name}",
-        icon=folium.Icon(color="blue", icon="star"),
+        tooltip=f"<b>Start:</b> {center_name}",
+        icon=folium.Icon(color="blue", icon="star", prefix="fa"),
     ).add_to(m)
 
     route_coords: list[tuple[float, float]] = [(center_lat, center_lon)]
@@ -90,42 +97,48 @@ def build_map(
 
         passed = pid not in failed_ids
         color = "green" if passed else "red"
-        status = "✓ accessible" if passed else "✗ check failed"
+        status_text = "✓ Accessible" if passed else "✗ Check failed"
+        status_color = "#4CAF50" if passed else "#F44336"
 
         needs = constraints.get("needs", [])
-        need_lines = []
+        need_rows = ""
         for need in needs:
             val = row.get(need)
             if str(val) == "True":
-                symbol = "✓"
+                symbol, col = "✓", "#4CAF50"
             elif str(val) == "False":
-                symbol = "✗"
+                symbol, col = "✗", "#F44336"
             else:
-                symbol = "?"
-            need_lines.append(f"{symbol} {need.replace('_', ' ')}")
+                symbol, col = "?", "#FF9800"
+            label = need.replace("_", " ").title()
+            need_rows += f'<tr><td style="color:{col};padding:2px 6px;">{symbol}</td><td>{label}</td></tr>'
 
-        popup_html = (
-            f"<b>{row.get('name', pid)}</b><br>"
-            f"{row.get('address', '')}<br>"
-            f"<i>{row.get('activity', '')}</i><br>"
-            + "<br>".join(need_lines)
-            + f"<br><b>{status}</b>"
-        )
+        popup_html = f"""
+        <div style="font-family:Arial,sans-serif;min-width:200px;">
+          <b style="font-size:14px;">{row.get('name', pid)}</b><br>
+          <span style="color:#666;font-size:12px;">{row.get('activity', '')}</span><br>
+          <span style="color:#888;font-size:11px;">{row.get('address', '')}</span>
+          <hr style="margin:6px 0;">
+          <table style="font-size:12px;">{need_rows}</table>
+          <div style="margin-top:6px;font-weight:bold;color:{status_color};">{status_text}</div>
+        </div>
+        """
 
         folium.Marker(
             location=[lat, lon],
-            tooltip=row.get("name", pid),
-            popup=folium.Popup(popup_html, max_width=250),
-            icon=folium.Icon(color=color, icon="info-sign"),
+            tooltip=f"<b>{row.get('name', pid)}</b>",
+            popup=folium.Popup(popup_html, max_width=280),
+            icon=folium.Icon(color=color, icon="circle", prefix="fa"),
         ).add_to(m)
 
     if len(route_coords) > 1:
         folium.PolyLine(
             locations=route_coords,
-            color="blue",
-            weight=3,
-            opacity=0.6,
-            tooltip="Route",
+            color="#2196F3",
+            weight=4,
+            opacity=0.8,
+            dash_array="8",
+            tooltip="Walking route",
         ).add_to(m)
 
     m.save(str(output_path))
@@ -142,11 +155,11 @@ if __name__ == "__main__":
     constraints = {
         "categories": ["café", "musée"],
         "center": "Vieux-Port",
-        "max_km": 1.5,
+        "max_km": 2.0,
         "needs": ["step_free_entrance"],
     }
 
-    candidates = search_places(constraints, k=15)
+    candidates = search_places(constraints, k=20)
     cafes = [p for p in candidates if "caf" in p["activity"].lower() or "bar" in p["activity"].lower()]
     musees = [p for p in candidates if "muse" in p["activity"].lower()]
     place_ids = (
