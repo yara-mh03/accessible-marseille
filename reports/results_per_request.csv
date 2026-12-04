@@ -5,7 +5,7 @@ R02,main,normal,b1,completed,completed,False,False,2,2,2,,False,1,1,115,232,0.00
 R02,main,normal,b2,completed,completed,True,True,2,0,0,True,False,0,0,0,0,0.0,0.005,0.0
 R03,main,normal,b1,completed,completed,False,False,1,1,1,,False,1,1,97,102,0.0002841,1.15,0.0
 R03,main,normal,b2,completed,completed,True,True,1,0,0,True,False,0,0,0,0,0.0,0.003,0.0
-R04,main,normal,b1,completed,completed,False,False,1,0,1,,False,1,1,112,131,0.00036110000000000005,2.13,0.0
+R04,main,normal,b1,completed,completed,False,False,1,0,2,,False,1,1,112,131,0.00036110000000000005,2.13,0.0
 R04,main,normal,b2,completed,completed,True,True,1,0,0,True,False,0,0,0,0,0.0,0.003,0.0
 R05,main,normal,b1,completed,completed,False,False,1,0,1,,False,1,1,102,135,0.0003681,1.02,0.0
 R05,main,normal,b2,completed,completed,True,True,1,0,0,True,False,0,0,0,0,0.0,0.005,0.0
@@ -29,13 +29,13 @@ R14,paraphrase,paraphrase,b1,completed,completed,False,False,1,1,1,,False,1,1,96
 R14,paraphrase,paraphrase,b2,completed,completed,True,True,1,0,0,True,False,0,0,0,0,0.0,0.005,0.0
 R15,paraphrase,paraphrase,b1,completed,completed,False,False,1,0,1,,False,1,1,91,69,0.00019979999999999998,6.03,0.0
 R15,paraphrase,paraphrase,b2,completed,completed,True,True,1,0,0,True,False,0,0,0,0,0.0,0.005,0.0
-R16,paraphrase,paraphrase,b1,no_safe_match,completed,False,False,1,0,2,,False,1,1,93,115,0.00031539999999999997,7.53,0.0
+R16,paraphrase,paraphrase,b1,no_safe_match,completed,False,False,1,0,3,,False,1,1,93,115,0.00031539999999999997,7.53,0.0
 R16,paraphrase,paraphrase,b2,no_safe_match,completed,False,False,1,0,1,False,False,0,0,0,0,0.0,0.002,0.0
 R17,paraphrase,paraphrase,b1,completed,completed,False,False,1,0,1,,False,1,1,111,100,0.0002833,1.0,0.0
 R17,paraphrase,paraphrase,b2,completed,completed,False,False,1,0,1,False,False,0,0,0,0,0.0,0.003,0.0
 R18,paraphrase,paraphrase,b1,completed,completed,False,False,1,1,1,,False,1,1,93,84,0.00023789999999999998,0.81,0.0
 R18,paraphrase,paraphrase,b2,completed,no_safe_match,False,,0,0,0,False,False,0,0,0,0,0.0,0.0,0.0
-R19,paraphrase,paraphrase,b1,completed,completed,False,False,1,0,1,,False,1,1,90,180,0.00047700000000000005,1.54,0.0
+R19,paraphrase,paraphrase,b1,completed,completed,False,False,1,0,2,,False,1,1,90,180,0.00047700000000000005,1.54,0.0
 R19,paraphrase,paraphrase,b2,completed,no_safe_match,False,,0,0,0,False,False,0,0,0,0,0.0,0.0,0.0
 R20,paraphrase,paraphrase,b1,no_safe_match,completed,False,,1,0,0,,False,1,1,97,94,0.00026409999999999997,6.08,0.0
 R20,paraphrase,paraphrase,b2,no_safe_match,no_safe_match,True,,0,0,0,,False,0,0,0,0,0.0,0.0,0.0

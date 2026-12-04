@@ -22,7 +22,7 @@ Correct = expected final status AND every recommended place passes check_plan (g
 | R02  | b2       | completed               | completed     | True      | True           |              0 | True            |     0.005 |
 | R03  | b1       | completed               | completed     | False     | False          |              1 |                 |     1.15  |
 | R03  | b2       | completed               | completed     | True      | True           |              0 | True            |     0.003 |
-| R04  | b1       | completed               | completed     | False     | False          |              1 |                 |     2.13  |
+| R04  | b1       | completed               | completed     | False     | False          |              2 |                 |     2.13  |
 | R04  | b2       | completed               | completed     | True      | True           |              0 | True            |     0.003 |
 | R05  | b1       | completed               | completed     | False     | False          |              1 |                 |     1.02  |
 | R05  | b2       | completed               | completed     | True      | True           |              0 | True            |     0.005 |
@@ -46,13 +46,13 @@ Correct = expected final status AND every recommended place passes check_plan (g
 | R14  | b2       | completed               | completed     | True      | True           |              0 | True            |     0.005 |
 | R15  | b1       | completed               | completed     | False     | False          |              1 |                 |     6.03  |
 | R15  | b2       | completed               | completed     | True      | True           |              0 | True            |     0.005 |
-| R16  | b1       | no_safe_match           | completed     | False     | False          |              2 |                 |     7.53  |
+| R16  | b1       | no_safe_match           | completed     | False     | False          |              3 |                 |     7.53  |
 | R16  | b2       | no_safe_match           | completed     | False     | False          |              1 | False           |     0.002 |
 | R17  | b1       | completed               | completed     | False     | False          |              1 |                 |     1     |
 | R17  | b2       | completed               | completed     | False     | False          |              1 | False           |     0.003 |
 | R18  | b1       | completed               | completed     | False     | False          |              1 |                 |     0.81  |
 | R18  | b2       | completed               | no_safe_match | False     |                |              0 | False           |     0     |
-| R19  | b1       | completed               | completed     | False     | False          |              1 |                 |     1.54  |
+| R19  | b1       | completed               | completed     | False     | False          |              2 |                 |     1.54  |
 | R19  | b2       | completed               | no_safe_match | False     |                |              0 | False           |     0     |
 | R20  | b1       | no_safe_match           | completed     | False     |                |              0 |                 |     6.08  |
 | R20  | b2       | no_safe_match           | no_safe_match | True      |                |              0 |                 |     0     |
