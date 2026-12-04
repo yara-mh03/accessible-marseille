@@ -1,10 +1,14 @@
 import json
 
 from src.contract import (
+    CATEGORY_ACTIVITIES,
     LANDMARKS,
     NEED_COLUMNS,
     MAX_RADIUS_KM,
 )
+
+# Product scope: the only categories the parser may return (no accents, as in the data).
+SUPPORTED_CATEGORIES = ["cafe", "restaurant", "musee", "bibliotheque", "pharmacie"]
 
 
 SYSTEM_PROMPT = """
@@ -32,7 +36,8 @@ CONSTRAINTS_SCHEMA = {
         "categories": {
             "type": "array",
             "items": {
-                "type": "string"
+                "type": "string",
+                "enum": SUPPORTED_CATEGORIES
             }
         },
         "center": {
@@ -81,7 +86,8 @@ Supported accessibility needs:
 {json.dumps(NEED_COLUMNS, ensure_ascii=False)}
 
 Instructions:
-- Extract the requested place categories in French.
+- Extract the requested place categories, using only: cafe, restaurant, musee, bibliotheque, pharmacie.
+  If the user asks only for an unsupported place type (e.g. cinema), return an empty list.
 - Use the exact supported landmark name when identifiable.
 - If the starting point is missing or unsupported, return null.
 - Convert distances to kilometers.
@@ -120,6 +126,26 @@ SELECTION_SCHEMA = {
     "additionalProperties": False
 }
 
+def _fact(value):
+    return "yes" if value is True else "no" if value is False else "unknown"
+
+
+def format_candidates(candidates, constraints):
+    """Compact candidate list, one block per requested category, nearest first."""
+    lines = []
+    for category in constraints["categories"]:
+        allowed = CATEGORY_ACTIVITIES.get(category, [])
+        group = sorted((c for c in candidates if c.get("activity") in allowed),
+                       key=lambda c: c["distance_km"])
+        lines.append(f"Category {category}:")
+        if not group:
+            lines.append("- (no candidate)")
+        for c in group:
+            facts = ", ".join(f"{need}={_fact(c.get(need))}" for need in constraints["needs"])
+            lines.append(f"- id={c['id']} | {c['name']} | {c['distance_km']:.2f} km | {facts}")
+    return "\n".join(lines)
+
+
 def build_selection_prompt(
     request,
     constraints,
@@ -138,8 +164,8 @@ Original user request:
 Constraints:
 {json.dumps(constraints, ensure_ascii=False)}
 
-Available candidates:
-{json.dumps(candidates, ensure_ascii=False, default=str)}
+Available candidates (grouped by category; yes = verified, no / unknown = NOT verified):
+{format_candidates(candidates, constraints)}
 
 Previous selection:
 {json.dumps(previous_ids or [], ensure_ascii=False)}

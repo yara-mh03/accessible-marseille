@@ -264,7 +264,7 @@ def find_candidates(constraints, trace):
 
         start = time.perf_counter()
 
-        candidates = search_places(constraints, k=50)
+        candidates = search_places(constraints, k=100)
 
         add_trace(
             trace,

@@ -45,7 +45,9 @@ def simulated_user(test: dict, log: list):
 
 
 def run_agent_on(test: dict) -> None:
-    from src.loop import run_agent  # Person B
+    import src.loop as loop
+    from src.loop import run_agent
+    loop.PACE_SECONDS = getattr(loop, "PACE_SECONDS", 0) or 4.5  # free tier: about 15 requests/min
 
     asked: list = []
     start = time.perf_counter()
@@ -96,12 +98,13 @@ def score(test: dict, system: str, run: dict) -> dict:
         status != "completed" or passes is True)
 
     if system == "agent":
-        model_calls = [s for s in trace if s.get("tokens_in") is not None or "model" in s]
+        model_calls = [s for s in trace if "model" in s]
         tokens_in = _sum_or_unknown(s.get("tokens_in") for s in model_calls)
         tokens_out = _sum_or_unknown(s.get("tokens_out") for s in model_calls)
         seconds = run.get("wall_seconds") or sum(s.get("seconds") or 0 for s in trace)
         wait = sum(s.get("wait_seconds") or 0 for s in trace)
-        attempts = sum(1 for s in trace if "select" in str(s.get("action", "")))
+        attempts = sum(1 for s in trace
+                       if s.get("action") in ("select", "revise") or "select" in str(s.get("action", "")))
         clarified = bool(run.get("clarifications"))
         parse_ok = constraints_match(result.get("constraints"), gold)
         n_calls = len(model_calls)
