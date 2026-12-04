@@ -1,10 +1,13 @@
-# Person A pins exact versions before the freeze (pip freeze).
-pandas
-numpy
+# Requirements for Accessible Marseille
+# Install: pip install -r requirements.txt
+
+pandas==3.1.1
+numpy==2.5.5
 python-dotenv
 google-genai
-sentence-transformers
-transformers
-torch
-folium
+sentence-transformers==6.3.0
+transformers==5.26.0
+torch==2.15.0
+folium==1.0.0
 jupyter
+scikit-learn==1.9.1
