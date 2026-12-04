@@ -1,0 +1,147 @@
+"""
+map.py — Person A (Aylin)
+Folium map of the agent's plan.
+
+- Green markers : places that passed check_plan
+- Red markers   : places that failed check_plan
+- Blue line     : route center → p1 → p2 → ...
+
+Usage (standalone, for testing):
+    python -m src.map
+
+Usage (from loop.py / demo notebook):
+    from src.map import build_map
+    build_map(constraints, place_ids, violations, output_path)
+"""
+
+from pathlib import Path
+
+import folium
+import pandas as pd
+
+from src.contract import LANDMARKS, PLACES_CSV, TRACES_DIR
+
+# Default output path (Person A owns reports/map_demo.html)
+_DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "reports" / "map_demo.html"
+
+
+def build_map(
+    constraints: dict,
+    place_ids: list[str],
+    violations: list[str],
+    output_path: Path | str | None = None,
+) -> Path:
+    """Build a folium map and save it as HTML.
+
+    Args:
+        constraints : the constraints dict used by the agent (needs "center").
+        place_ids   : place ids selected by the agent (in visit order).
+        violations  : output of check_plan — empty list means all passed.
+        output_path : where to save the HTML. Defaults to reports/map_demo.html.
+
+    Returns:
+        Path to the saved HTML file.
+    """
+    output_path = Path(output_path) if output_path else _DEFAULT_OUTPUT
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    center_name = constraints.get("center", "Vieux-Port")
+    center_lat, center_lon = LANDMARKS.get(center_name, (43.2951, 5.3740))
+
+    # Load place data
+    df = pd.read_csv(PLACES_CSV, dtype={"postcode": str}).set_index("id")
+
+    # Determine which place ids have violations
+    failed_ids: set[str] = set()
+    for msg in violations:
+        for pid in place_ids:
+            if pid in msg:
+                failed_ids.add(pid)
+
+    # Build map centred on the landmark
+    m = folium.Map(location=[center_lat, center_lon], zoom_start=15)
+
+    # Add landmark marker (blue star)
+    folium.Marker(
+        location=[center_lat, center_lon],
+        tooltip=f"Start: {center_name}",
+        icon=folium.Icon(color="blue", icon="star"),
+    ).add_to(m)
+
+    # Add place markers and collect waypoints for the route line
+    route_coords: list[tuple[float, float]] = [(center_lat, center_lon)]
+
+    for pid in place_ids:
+        if pid not in df.index:
+            continue
+        row = df.loc[pid]
+        lat, lon = float(row["lat"]), float(row["lon"])
+        route_coords.append((lat, lon))
+
+        passed = pid not in failed_ids
+        color = "green" if passed else "red"
+        status = "✓ accessible" if passed else "✗ check failed"
+
+        # Build popup text
+        needs = constraints.get("needs", [])
+        need_lines = []
+        for need in needs:
+            val = row.get(need)
+            if str(val) == "True":
+                symbol = "✓"
+            elif str(val) == "False":
+                symbol = "✗"
+            else:
+                symbol = "?"
+            need_lines.append(f"{symbol} {need.replace('_', ' ')}")
+
+        popup_html = (
+            f"<b>{row.get('name', pid)}</b><br>"
+            f"{row.get('address', '')}<br>"
+            f"<i>{row.get('activity', '')}</i><br>"
+            + "<br>".join(need_lines)
+            + f"<br><b>{status}</b>"
+        )
+
+        folium.Marker(
+            location=[lat, lon],
+            tooltip=row.get("name", pid),
+            popup=folium.Popup(popup_html, max_width=250),
+            icon=folium.Icon(color=color, icon="info-sign"),
+        ).add_to(m)
+
+    # Draw route line
+    if len(route_coords) > 1:
+        folium.PolyLine(
+            locations=route_coords,
+            color="blue",
+            weight=3,
+            opacity=0.6,
+            tooltip="Route",
+        ).add_to(m)
+
+    m.save(str(output_path))
+    return output_path
+
+
+# ---------------------------------------------------------------------------
+# Standalone test (python -m src.map)
+# ---------------------------------------------------------------------------
+if __name__ == "__main__":
+    from src.tools import search_places
+    from src.checks import check_plan
+
+    constraints = {
+        "categories": ["café"],
+        "center": "Vieux-Port",
+        "max_km": 1.0,
+        "needs": ["step_free_entrance", "adapted_toilets"],
+    }
+
+    candidates = search_places(constraints, k=5)
+    place_ids = [p["id"] for p in candidates[:3]]
+    violations = check_plan(constraints, place_ids)
+
+    out = build_map(constraints, place_ids, violations)
+    print(f"Map saved to: {out}")
+    print(f"Violations: {violations if violations else 'none — all passed'}")
