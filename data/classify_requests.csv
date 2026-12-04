@@ -1,0 +1,31 @@
+id,text,label,split
+C01,Je suis en fauteuil roulant et je cherche un café près du port,mobility,dev
+C02,J'ai du mal à marcher longtemps et je ne peux pas monter de marches,mobility,dev
+C03,I use a wheelchair and need a step-free entrance,mobility,dev
+C04,Je me déplace avec des béquilles depuis mon opération,mobility,dev
+C05,Il me faut un endroit accessible PMR avec une rampe,mobility,dev
+C06,Je suis aveugle et je viens avec mon chien guide,visual,dev
+C07,Je suis malvoyante : y a-t-il des documents en braille ?,visual,dev
+C08,I am visually impaired and need audio description,visual,dev
+C09,Ma vue est très faible et je lis mal les panneaux,visual,dev
+C10,Je cherche un musée avec des visites adaptées aux non-voyants,visual,dev
+C11,Je suis sourd et je communique en langue des signes,hearing,dev
+C12,Je suis malentendant : y a-t-il une boucle magnétique ?,hearing,dev
+C13,I am deaf and need staff who can use sign language,hearing,dev
+C14,J'entends très mal et j'ai besoin d'un accueil en LSF,hearing,dev
+C15,Mon fils est sourd : le guide propose-t-il des sous-titres ?,hearing,dev
+C16,Ma mère ne peut plus faire plus de cent mètres à pied,mobility,test
+C17,Je roule en fauteuil électrique assez large,mobility,test
+C18,Après mon AVC je me déplace avec un déambulateur,mobility,test
+C19,My knees are bad and stairs are impossible for me,mobility,test
+C20,Je suis paraplégique et je voyage seul,mobility,test
+C21,Je ne vois presque plus rien depuis mon glaucome,visual,test
+C22,Mon ami se déplace avec une canne blanche,visual,test
+C23,I am blind and would like tactile exhibits,visual,test
+C24,J'ai une DMLA et je ne distingue plus les visages,visual,test
+C25,Il me faut des grands caractères et un bon éclairage pour lire,visual,test
+C26,Je porte des appareils auditifs et le bruit me gêne beaucoup,hearing,test
+C27,Ma fille est née sourde et ne parle pas,hearing,test
+C28,I am hard of hearing and need written information at the desk,hearing,test
+C29,Je n'entends rien sans mon implant cochléaire,hearing,test
+C30,Les annonces sonores ne servent à rien pour moi : il me faut un affichage écrit,hearing,test
