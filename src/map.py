@@ -19,9 +19,8 @@ from pathlib import Path
 import folium
 import pandas as pd
 
-from src.contract import LANDMARKS, PLACES_CSV, TRACES_DIR
+from src.contract import LANDMARKS, PLACES_CSV
 
-# Default output path (Person A owns reports/map_demo.html)
 _DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "reports" / "map_demo.html"
 
 
@@ -31,13 +30,22 @@ def build_map(
     violations: list[str],
     output_path: Path | str | None = None,
 ) -> Path:
-    """Build a folium map and save it as HTML.
+    """Build a folium map of the agent's plan and save it as an HTML file.
+
+    Places are shown as green markers if they passed check_plan, red if they
+    failed. A blue polyline traces the route from the starting landmark through
+    each selected place in order.
 
     Args:
-        constraints : the constraints dict used by the agent (needs "center").
-        place_ids   : place ids selected by the agent (in visit order).
+        constraints : the constraints dict used by the agent. Must contain
+                      "center" (landmark name) and "needs" (list of
+                      accessibility columns to display in popups).
+        place_ids   : place ids selected by the agent, in visit order.
         violations  : output of check_plan — empty list means all passed.
-        output_path : where to save the HTML. Defaults to reports/map_demo.html.
+                      Each violation string must contain the failing place id
+                      so the map can colour it red.
+        output_path : where to save the HTML file.
+                      Defaults to reports/map_demo.html.
 
     Returns:
         Path to the saved HTML file.
@@ -48,7 +56,6 @@ def build_map(
     center_name = constraints.get("center", "Vieux-Port")
     center_lat, center_lon = LANDMARKS.get(center_name, (43.2951, 5.3740))
 
-    # Load place data
     df = pd.read_csv(PLACES_CSV, dtype={"postcode": str}).set_index("id")
 
     # Determine which place ids have violations
@@ -58,21 +65,20 @@ def build_map(
             if pid in msg:
                 failed_ids.add(pid)
 
-    # Build map centred on the landmark
+    # Map centred on the starting landmark
     m = folium.Map(
-    location=[center_lat, center_lon],
-    zoom_start=15,
-    tiles="Esri WorldStreetMap",
-)
+        location=[center_lat, center_lon],
+        zoom_start=15,
+        tiles="Esri WorldStreetMap",
+    )
 
-    # Add landmark marker (blue star)
+    # Starting point — blue star
     folium.Marker(
         location=[center_lat, center_lon],
         tooltip=f"Start: {center_name}",
         icon=folium.Icon(color="blue", icon="star"),
     ).add_to(m)
 
-    # Add place markers and collect waypoints for the route line
     route_coords: list[tuple[float, float]] = [(center_lat, center_lon)]
 
     for pid in place_ids:
@@ -86,7 +92,6 @@ def build_map(
         color = "green" if passed else "red"
         status = "✓ accessible" if passed else "✗ check failed"
 
-        # Build popup text
         needs = constraints.get("needs", [])
         need_lines = []
         for need in needs:
@@ -114,7 +119,6 @@ def build_map(
             icon=folium.Icon(color=color, icon="info-sign"),
         ).add_to(m)
 
-    # Draw route line
     if len(route_coords) > 1:
         folium.PolyLine(
             locations=route_coords,
@@ -132,8 +136,8 @@ def build_map(
 # Standalone test (python -m src.map)
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
-    from src.tools import search_places
     from src.checks import check_plan
+    from src.tools import search_places
 
     constraints = {
         "categories": ["café", "musée"],
@@ -143,10 +147,12 @@ if __name__ == "__main__":
     }
 
     candidates = search_places(constraints, k=15)
-    # Pick first café and first museum
     cafes = [p for p in candidates if "caf" in p["activity"].lower() or "bar" in p["activity"].lower()]
     musees = [p for p in candidates if "muse" in p["activity"].lower()]
-    place_ids = [cafes[0]["id"], musees[0]["id"]] if cafes and musees else [p["id"] for p in candidates[:3]]
+    place_ids = (
+        [cafes[0]["id"], musees[0]["id"]] if cafes and musees
+        else [p["id"] for p in candidates[:3]]
+    )
     violations = check_plan(constraints, place_ids)
 
     out = build_map(constraints, place_ids, violations)

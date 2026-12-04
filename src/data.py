@@ -2,11 +2,13 @@
 data.py — Person A (Aylin)
 Reads acceslibre.csv in chunks, filters Marseille postcodes (13001–13016),
 maps raw columns to the standard schema, and saves data/marseille_places.csv.
-Run:  python src/data.py
+Run:  python -m src.data
 """
 
-import pandas as pd
+import unicodedata
 from pathlib import Path
+
+import pandas as pd
 
 RAW_CSV = Path("data/raw/acceslibre.csv")
 OUT_CSV = Path("data/marseille_places.csv")
@@ -29,17 +31,31 @@ MARSEILLE_POSTCODES = {str(p) for p in range(13001, 13017)}
 CHUNK_SIZE = 50_000
 
 
-def _build_address(chunk):
+def _build_address(chunk: pd.DataFrame) -> pd.Series:
+    """Concatenate raw address columns into a single human-readable string.
+
+    Combines street number + street name (or lieu-dit if no street name),
+    followed by commune. Missing values are filled with empty strings.
+    """
     parts = []
     for col in ADDRESS_COLS:
-        parts.append(chunk[col].fillna("") if col in chunk.columns else pd.Series([""] * len(chunk), index=chunk.index))
+        parts.append(
+            chunk[col].fillna("") if col in chunk.columns
+            else pd.Series([""] * len(chunk), index=chunk.index)
+        )
     numero, voie, lieu_dit, commune = parts
     street = (numero.str.strip() + " " + voie.str.strip()).str.strip()
     street = street.where(voie.str.strip() != "", lieu_dit.str.strip())
     return (street + ", " + commune.str.strip()).str.strip(", ")
 
 
-def _to_bool(series):
+def _to_bool(series: pd.Series) -> pd.Series:
+    """Convert raw Acceslibre accessibility values to True / False / None.
+
+    Accepts French ("oui"/"non"), English ("true"/"false"), and numeric
+    ("1"/"0") representations. Any unrecognised or missing value maps to
+    None (= unknown = not verified).
+    """
     mapping = {
         True: True, "True": True, "true": True, "oui": True, "Oui": True, "1": True,
         False: False, "False": False, "false": False, "non": False, "Non": False, "0": False,
@@ -47,17 +63,46 @@ def _to_bool(series):
     return series.map(lambda v: mapping.get(v, None) if pd.notna(v) else None)
 
 
-def _normalise_activity(series):
-    import unicodedata
+def _normalise_activity(series: pd.Series) -> pd.Series:
+    """Lowercase and strip accents from activity labels.
+
+    Produces consistent labels (e.g. 'musée' → 'musee') so that
+    category matching in tools.py works without accent-sensitive lookups.
+    """
     def _clean(s):
         if not isinstance(s, str):
             return ""
         s = s.lower().strip()
-        return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+        return "".join(
+            c for c in unicodedata.normalize("NFD", s)
+            if unicodedata.category(c) != "Mn"
+        )
     return series.map(_clean)
 
 
-def build_marseille_csv(raw_path=RAW_CSV, out_path=OUT_CSV, chunk_size=CHUNK_SIZE):
+def build_marseille_csv(
+    raw_path: Path = RAW_CSV,
+    out_path: Path = OUT_CSV,
+    chunk_size: int = CHUNK_SIZE,
+) -> pd.DataFrame:
+    """Read acceslibre.csv in chunks and write the Marseille subset to CSV.
+
+    Filters to postcodes 13001–13016, maps raw Acceslibre column names to
+    the standard schema defined in src/contract.py, converts accessibility
+    fields to True/False/None, and drops rows with missing coordinates.
+
+    Args:
+        raw_path:   Path to the raw national acceslibre.csv file.
+        out_path:   Destination path for the filtered marseille_places.csv.
+        chunk_size: Number of rows per chunk (default 50 000).
+
+    Returns:
+        The final DataFrame that was saved to out_path.
+
+    Raises:
+        FileNotFoundError: if raw_path does not exist.
+        ValueError:        if no Marseille rows are found.
+    """
     if not raw_path.exists():
         raise FileNotFoundError(f"Raw data not found at {raw_path}.")
 
