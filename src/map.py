@@ -139,7 +139,7 @@ if __name__ == "__main__":
         "categories": ["café"],
         "center": "Vieux-Port",
         "max_km": 1.0,
-        "needs": ["step_free_entrance", "adapted_toilets"],
+        "needs": ["step_free_entrance"],
     }
 
     candidates = search_places(constraints, k=5)
