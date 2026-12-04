@@ -680,11 +680,14 @@ def run_agent(
 if __name__ == "__main__":
 
     request = (
-    "Je suis malvoyant. "
-    "Je cherche un musée près du Vieux-Port, "
-    "avec un guidage tactile et une signalétique "
-    "en braille, à moins de 1 km."
-)
+        "Je suis en fauteuil roulant. "
+        "Je souhaite visiter un musée puis aller "
+        "dans un café près du Vieux-Port. "
+        "Les deux établissements doivent avoir une "
+        "entrée sans marche et des toilettes adaptées. "
+        "La distance totale du parcours ne doit pas "
+        "dépasser 1 km."
+    )
     result, trace = run_agent(request)
 
     print("\n--- FINAL RESULT ---")
@@ -699,7 +702,7 @@ if __name__ == "__main__":
 
     path = save_trace(
         trace,
-        "test_visual_agent.json"
+        "test_revision_agent.json"
     )
 
     print("\nTrace saved:", path)
