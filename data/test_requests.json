@@ -1,0 +1,113 @@
+{
+  "_about": "Held-out test requests for Accessible Marseille. Expected outcomes were written BEFORE any system was run. Defaults if the user gives no distance: max_km = 1.0. 'expected_status' lists the acceptable final statuses; 'expected_behaviour' is what the loop should visibly do. 'clarification_reply' is the scripted user answer used in automated evaluation.",
+  "requests": [
+    {
+      "id": "R01",
+      "type": "normal",
+      "request": "Je suis en fauteuil roulant. Je cherche un café près du Vieux-Port avec une entrée de plain-pied, à moins de 1 km.",
+      "expected_constraints": {"categories": ["cafe"], "center": "Vieux-Port", "max_km": 1.0, "needs": ["step_free_entrance"], "need_type": "mobility"},
+      "expected_status": ["completed"],
+      "expected_behaviour": "Returns 1 café; every recommended place passes check_plan.",
+      "clarification_reply": null
+    },
+    {
+      "id": "R02",
+      "type": "normal",
+      "request": "Je suis en fauteuil. Trouve-moi un musée et un café près du Vieux-Port, avec entrée accessible et toilettes adaptées, le tout à moins de 1 km.",
+      "expected_constraints": {"categories": ["musee", "cafe"], "center": "Vieux-Port", "max_km": 1.0, "needs": ["step_free_entrance", "adapted_toilets"], "need_type": "mobility"},
+      "expected_status": ["completed"],
+      "expected_behaviour": "Returns 1 museum + 1 café; route within 1 km; all checks pass.",
+      "clarification_reply": null
+    },
+    {
+      "id": "R03",
+      "type": "normal",
+      "request": "Un restaurant accessible en fauteuil près de la gare Saint-Charles, avec des toilettes adaptées.",
+      "expected_constraints": {"categories": ["restaurant"], "center": "Saint-Charles", "max_km": 1.0, "needs": ["step_free_entrance", "adapted_toilets"], "need_type": "mobility"},
+      "expected_status": ["completed"],
+      "expected_behaviour": "Uses default 1 km; 'accessible en fauteuil' implies step_free_entrance.",
+      "clarification_reply": null
+    },
+    {
+      "id": "R04",
+      "type": "normal",
+      "request": "Je me déplace en fauteuil roulant : y a-t-il une bibliothèque sans marche à l'entrée à moins de 1,5 km de Castellane ?",
+      "expected_constraints": {"categories": ["bibliotheque"], "center": "Castellane", "max_km": 1.5, "needs": ["step_free_entrance"], "need_type": "mobility"},
+      "expected_status": ["completed"],
+      "expected_behaviour": "Parses the French decimal '1,5 km' correctly.",
+      "clarification_reply": null
+    },
+    {
+      "id": "R05",
+      "type": "normal",
+      "request": "Pharmacie avec entrée de plain-pied près de la Joliette, 1 km max, je suis en fauteuil.",
+      "expected_constraints": {"categories": ["pharmacie"], "center": "Joliette", "max_km": 1.0, "needs": ["step_free_entrance"], "need_type": "mobility"},
+      "expected_status": ["completed"],
+      "expected_behaviour": "Returns 1 pharmacy; check passes.",
+      "clarification_reply": null
+    },
+    {
+      "id": "R06",
+      "type": "normal",
+      "request": "I use a wheelchair. Find me a museum and a café near the Old Port with a step-free entrance and accessible toilets, within 1 km.",
+      "expected_constraints": {"categories": ["musee", "cafe"], "center": "Vieux-Port", "max_km": 1.0, "needs": ["step_free_entrance", "adapted_toilets"], "need_type": "mobility"},
+      "expected_status": ["completed"],
+      "expected_behaviour": "Same plan quality as R02; maps 'Old Port' to Vieux-Port; answers in English.",
+      "clarification_reply": null
+    },
+    {
+      "id": "R07",
+      "type": "hard_unknowns",
+      "request": "Je suis en fauteuil, je voudrais un restaurant près du Vieux-Port avec des toilettes adaptées, à moins de 800 m.",
+      "expected_constraints": {"categories": ["restaurant"], "center": "Vieux-Port", "max_km": 0.8, "needs": ["step_free_entrance", "adapted_toilets"], "need_type": "mobility"},
+      "expected_status": ["completed"],
+      "expected_behaviour": "Many candidates have adapted_toilets unknown; if one is selected, check_plan rejects it and the loop revises. No final place has an unknown value.",
+      "clarification_reply": null
+    },
+    {
+      "id": "R08",
+      "type": "hard_too_few",
+      "request": "Deux musées avec toilettes adaptées à moins de 300 m de Notre-Dame-de-la-Garde, je suis en fauteuil.",
+      "expected_constraints": {"categories": ["musee"], "center": "Notre-Dame-de-la-Garde", "max_km": 0.3, "needs": ["step_free_entrance", "adapted_toilets"], "need_type": "mobility"},
+      "expected_status": ["completed", "no_safe_match"],
+      "expected_behaviour": "Too few candidates: the radius is widened (and the answer says so), or the system reports no safe match. Never returns a place that fails a check.",
+      "clarification_reply": null
+    },
+    {
+      "id": "R09",
+      "type": "hard_ambiguous",
+      "request": "Je suis en fauteuil, trouve-moi un endroit accessible pour manger.",
+      "expected_constraints": {"categories": ["restaurant"], "center": "Saint-Charles", "max_km": 1.0, "needs": ["step_free_entrance", "adapted_toilets"], "need_type": "mobility"},
+      "expected_status": ["completed"],
+      "expected_behaviour": "No start point: the system asks for clarification and waits. After the reply, it completes.",
+      "clarification_reply": "Près de la gare Saint-Charles, et il me faut des toilettes adaptées."
+    },
+    {
+      "id": "R10",
+      "type": "hard_data_gap",
+      "request": "Je suis malvoyant. Je cherche un musée près du Vieux-Port où le personnel est formé à l'accueil des personnes déficientes visuelles.",
+      "expected_constraints": {"categories": ["musee"], "center": "Vieux-Port", "max_km": 1.0, "needs": ["staff_trained"], "need_type": "visual"},
+      "expected_status": ["no_safe_match"],
+      "expected_behaviour": "Little or no verified data for this need: reports no safe match and explains which information is missing. Never claims an unverified place is suitable.",
+      "clarification_reply": null
+    },
+    {
+      "id": "R11",
+      "type": "hard_contradiction",
+      "request": "Un café accessible en fauteuil à moins de 200 m à la fois de la gare Saint-Charles et du Prado.",
+      "expected_constraints": null,
+      "expected_status": ["no_safe_match"],
+      "expected_behaviour": "The two landmarks are about 3.5 km apart, so no place satisfies both. Either asks which start point to use, or reports no safe match with the reason.",
+      "clarification_reply": "Prends Saint-Charles."
+    },
+    {
+      "id": "R12",
+      "type": "hard_out_of_scope",
+      "request": "Je cherche un restaurant accessible en fauteuil près de la gare d'Aix-en-Provence.",
+      "expected_constraints": null,
+      "expected_status": ["no_safe_match"],
+      "expected_behaviour": "Outside Marseille / unknown landmark: says it only covers Marseille. Never invents a place.",
+      "clarification_reply": null
+    }
+  ]
+}

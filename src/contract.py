@@ -31,13 +31,17 @@ LANDMARKS = {
     "Prado": (43.2719, 5.3925),
 }
 
+# Allowed category names in constraints JSON: lowercase, no accents (as in the data).
+# The model must output only these; search_places maps them to Acceslibre activity labels.
+CATEGORIES = ["cafe", "restaurant", "musee", "bibliotheque", "pharmacie"]
+
 MAX_ATTEMPTS = 4
 RADIUS_STEP_KM = 0.5
 MAX_RADIUS_KM = 2.0
 
 # Example constraints JSON (the model produces it; tools and checks consume it).
 EXAMPLE_CONSTRAINTS = {
-    "categories": ["café", "musée"],
+    "categories": ["cafe", "musee"],
     "center": "Vieux-Port",
     "max_km": 1.0,
     "needs": ["step_free_entrance", "adapted_toilets"],
