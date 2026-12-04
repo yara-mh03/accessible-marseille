@@ -11,3 +11,5 @@ torch==2.15.0
 folium==1.0.0
 jupyter
 scikit-learn==1.9.1
+streamlit
+tabulate
